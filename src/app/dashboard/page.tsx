@@ -51,7 +51,7 @@ async function DashboardLoader() {
     supabase
       .from("funding_orders")
       .select(
-        "id, mode, source_chain, source_token, amount_usd, source_tx_hash, solana_tx_hash, status, created_at"
+        "id, mode, source_chain, source_token, amount_usd, quote_payload, vibed_payment_id, source_tx_hash, solana_tx_hash, status, created_at"
       )
       .eq("recipient_user_id", user.id)
       .order("created_at", { ascending: false })

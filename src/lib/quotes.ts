@@ -207,6 +207,12 @@ async function fetchLifiQuote(
   };
 }
 
+const QUOTE_CACHE_TTL_MS = 15_000;
+const quoteCache = new Map<
+  string,
+  { quote: CrossChainQuote; expiresAt: number }
+>();
+
 export async function fetchCrossChainQuote(
   sourceChain: QuoteSourceChain,
   sourceToken: QuoteSourceToken,
@@ -238,10 +244,21 @@ export async function fetchCrossChainQuote(
     };
   }
 
-  const relayKey = process.env.RELAY_API_KEY;
-  if (relayKey) {
-    return fetchRelayQuote(sourceChain, sourceToken, amountUsd, relayKey);
+  const cacheKey = `${sourceChain}:${sourceToken}:${amountUsd.toFixed(2)}`;
+  const cached = quoteCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.quote;
   }
 
-  return fetchLifiQuote(sourceChain, sourceToken, amountUsd);
+  const relayKey = process.env.RELAY_API_KEY;
+  const quote = relayKey
+    ? await fetchRelayQuote(sourceChain, sourceToken, amountUsd, relayKey)
+    : await fetchLifiQuote(sourceChain, sourceToken, amountUsd);
+
+  quoteCache.set(cacheKey, {
+    quote,
+    expiresAt: Date.now() + QUOTE_CACHE_TTL_MS,
+  });
+
+  return quote;
 }

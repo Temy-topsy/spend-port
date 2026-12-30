@@ -8,7 +8,6 @@ import {
   Loader2,
   ShieldCheck,
 } from "lucide-react";
-import { bridgeBaseSepoliaToSolanaDevnet } from "@/lib/bridge-cctp";
 
 type FundingMode = "sandbox_instant" | "testnet_cctp_v2";
 
@@ -174,7 +173,10 @@ export function CrossChainPaySheet({
       let explorerSolanaDevnetUrl: string | undefined;
 
       if (mode === "testnet_cctp_v2") {
-        setStepLabel("2/3 Bridging USDC via Circle CCTP V2 FAST…");
+        setStepLabel("2/3 Loading Circle CCTP V2 bridge…");
+        const { bridgeBaseSepoliaToSolanaDevnet } = await import(
+          "@/lib/bridge-cctp"
+        );
         const bridgeRes = await bridgeBaseSepoliaToSolanaDevnet({
           amountUsdc: parsedAmount.toFixed(2),
           solanaRecipientAddress: solanaAddress,
@@ -434,29 +436,56 @@ export function CrossChainPaySheet({
         </div>
       </div>
 
-      {/* Live Quote Breakdown */}
-      <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 text-xs">
-        <div className="flex items-center justify-between text-zinc-600">
-          <span>Route</span>
-          <span className="font-mono text-zinc-900">
+      {/* Live Quote & Fee Breakdown */}
+      <div className="space-y-2 rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-xs">
+        <div className="flex items-start justify-between gap-4 text-zinc-600">
+          <span className="shrink-0">Route</span>
+          <span className="text-right font-mono text-zinc-900">
             {loadingQuote
               ? "Fetching quote…"
               : quote?.routeLabel ?? (quoteError ? "Fallback" : "—")}
           </span>
         </div>
-        <div className="mt-2 flex items-center justify-between text-zinc-600">
+        <div className="flex items-center justify-between gap-4 text-zinc-600">
+          <span>Card Receives</span>
+          <span className="font-mono tabular-nums text-zinc-900">
+            {isAmountValid ? `$${parsedAmount.toFixed(2)} USD` : "—"}
+          </span>
+        </div>
+        {!hasActiveCard ? (
+          <div className="flex items-center justify-between gap-4 text-zinc-600">
+            <span>One-Time Card Issuance</span>
+            <span className="font-mono tabular-nums text-zinc-900">
+              {cardType === "standard" ? "$20.10" : "$10.05"}
+            </span>
+          </div>
+        ) : null}
+        <div className="flex items-center justify-between gap-4 text-zinc-600">
+          <span>
+            Vibed Load Fee ({cardType === "standard" ? "3.0%" : "3.8% + $0.10"})
+          </span>
+          <span className="font-mono tabular-nums text-zinc-900">
+            {isAmountValid
+              ? `$${(cardType === "standard"
+                  ? parsedAmount * 0.03
+                  : parsedAmount * 0.038 + 0.1
+                ).toFixed(2)}`
+              : "—"}
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-4 text-zinc-600">
           <span>Est. Bridge Fee</span>
           <span className="font-mono tabular-nums text-zinc-900">
             {quote ? `$${quote.bridgeFeeUsd.toFixed(2)}` : "$0.00"}
           </span>
         </div>
-        <div className="mt-2 flex items-center justify-between text-zinc-600">
+        <div className="flex items-center justify-between gap-4 text-zinc-600">
           <span>Est. Arrival</span>
           <span className="font-mono tabular-nums text-zinc-900">
             {quote ? `~${quote.estimatedSeconds}s` : "~15s"}
           </span>
         </div>
-        <div className="mt-2 flex items-center justify-between border-t border-zinc-200 pt-2 font-medium text-zinc-950">
+        <div className="flex items-center justify-between gap-4 border-t border-zinc-200 pt-2.5 font-medium text-zinc-950">
           <span>Solana USDC Settlement</span>
           <span className="font-mono tabular-nums">
             {quote
@@ -467,7 +496,7 @@ export function CrossChainPaySheet({
           </span>
         </div>
         {quoteError ? (
-          <p className="mt-2 font-mono text-[11px] text-amber-700">
+          <p className="pt-1 font-mono text-[11px] text-amber-700">
             Live quote notice: {quoteError}
           </p>
         ) : null}

@@ -76,7 +76,7 @@ export function DashboardClient({
         supabase
           .from("funding_orders")
           .select(
-            "id, mode, source_chain, source_token, amount_usd, source_tx_hash, solana_tx_hash, status, created_at"
+            "id, mode, source_chain, source_token, amount_usd, quote_payload, vibed_payment_id, source_tx_hash, solana_tx_hash, status, created_at"
           )
           .eq("recipient_user_id", userId)
           .order("created_at", { ascending: false })
@@ -183,7 +183,7 @@ export function DashboardClient({
         onSignOut={handleSignOut}
       />
 
-      <main className="mx-auto max-w-[1040px] space-y-6 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-[1040px] space-y-6 px-4 py-6 sm:space-y-8 sm:px-6 sm:py-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-[28px] font-semibold tracking-[-0.02em] text-zinc-950">
@@ -244,7 +244,11 @@ export function DashboardClient({
 
         <SandboxControlBar card={card} onRefresh={refreshData} />
 
-        <ActivityFeed transactions={transactions} fundingOrders={orders} />
+        <ActivityFeed
+          transactions={transactions}
+          fundingOrders={orders}
+          cardType={card.card_type}
+        />
       </main>
 
       {fundModalOpen ? (

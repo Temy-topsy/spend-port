@@ -5,6 +5,15 @@ import {
   LandingQuoteWidget,
 } from "@/components/LandingInteractive";
 
+const SUPPORTED_NETWORKS = [
+  { chain: "Tron", token: "USDT" },
+  { chain: "Base", token: "USDC" },
+  { chain: "Arbitrum", token: "USDC" },
+  { chain: "Polygon", token: "USDC" },
+  { chain: "Solana", token: "USDC · SOL · BONK" },
+  { chain: "Base Sepolia", token: "USDC (CCTP V2 Testnet)" },
+];
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#FAFAFA]">
@@ -17,14 +26,35 @@ export default function HomePage() {
             <LandingMetricsPill />
 
             <h1 className="text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-zinc-950 sm:text-[40px]">
-              Get paid from any chain. Spend on a Solana virtual card.
+              Get paid from major crypto chains. Spend on a Solana virtual card.
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-zinc-600">
-              Send Tron USDT or EVM USDC. Settles to Solana USDC and loads onto
-              one persistent virtual USD Mastercard—no Solana wallet or SOL gas
-              required.
+              Receive Tron USDT, Base/Arbitrum/Polygon USDC, or Solana tokens.
+              Everything settles to Solana USDC and loads onto one persistent
+              virtual USD Mastercard—no Solana wallet or SOL gas required.
             </p>
+
+            {/* Explicit Supported Networks */}
+            <div className="space-y-2">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                Supported Funding Networks
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {SUPPORTED_NETWORKS.map((net) => (
+                  <span
+                    key={net.chain}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-2.5 py-1 font-mono text-[11px] text-zinc-700"
+                  >
+                    <span className="font-medium text-zinc-950">
+                      {net.chain}
+                    </span>
+                    <span className="text-zinc-400">•</span>
+                    <span>{net.token}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
 
             <LandingCtaButtons />
           </div>
@@ -57,9 +87,9 @@ export default function HomePage() {
                 Share `/pay/[username]`
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
-                Clients or your own wallets fund from Tron USDT, Base, Arbitrum,
-                or Polygon USDC—settling to Solana USDC via LI.FI or Circle CCTP
-                V2.
+                Clients or your own wallets pay from Tron, Base, Arbitrum,
+                Polygon, or Solana—settling to Solana USDC via LI.FI or Circle
+                CCTP V2.
               </p>
             </div>
 
@@ -81,11 +111,11 @@ export default function HomePage() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-base font-medium text-zinc-900">
-                Transparent Fee Breakdown
+                How Fees Work (Simple Breakdown)
               </h2>
               <p className="text-xs text-zinc-500">
-                Pay once for your virtual card. Every subsequent load from any
-                chain carries $0 repeat issuance fee.
+                You pay for the virtual card once. After that, you only pay the
+                load fee and any network bridge fee.
               </p>
             </div>
             <span className="inline-flex w-fit rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-700">
@@ -95,36 +125,67 @@ export default function HomePage() {
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4">
-              <div className="text-xs text-zinc-500">Online Card Issuance</div>
-              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-zinc-950">
-                $10.05
+              <div className="text-xs font-medium text-zinc-700">
+                1. Card Creation (One-Time)
               </div>
-              <div className="mt-1 font-mono text-[11px] text-zinc-500">
-                One-time • $10 min first load
+              <div className="mt-1.5 font-mono text-lg font-semibold tabular-nums text-zinc-950">
+                $10.05 <span className="text-xs font-normal text-zinc-500">Online</span>
               </div>
+              <div className="font-mono text-lg font-semibold tabular-nums text-zinc-950">
+                $20.10 <span className="text-xs font-normal text-zinc-500">Tap-to-Pay</span>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-500">
+                Charged only on your very first $10+ deposit to issue your card.
+              </p>
             </div>
 
             <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4">
-              <div className="text-xs text-zinc-500">
-                Tap-to-Pay Card Issuance
+              <div className="text-xs font-medium text-zinc-700">
+                2. Card Load Fee (Per Deposit)
               </div>
-              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-zinc-950">
-                $20.10
+              <div className="mt-1.5 font-mono text-lg font-semibold tabular-nums text-zinc-950">
+                3.8% + $0.10{" "}
+                <span className="text-xs font-normal text-zinc-500">Online</span>
               </div>
-              <div className="mt-1 font-mono text-[11px] text-zinc-500">
-                One-time • Apple &amp; Google Pay
+              <div className="font-mono text-lg font-semibold tabular-nums text-zinc-950">
+                3.0%{" "}
+                <span className="text-xs font-normal text-zinc-500">Tap-to-Pay</span>
               </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-500">
+                Added on top so the full USD amount lands on your card balance.
+              </p>
             </div>
 
             <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4">
-              <div className="text-xs text-zinc-500">Repeat Top-Ups</div>
-              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-zinc-950">
-                $0.00 issuance
+              <div className="text-xs font-medium text-zinc-700">
+                3. Cross-Chain Bridge Fee
               </div>
-              <div className="mt-1 font-mono text-[11px] text-zinc-500">
-                $9 min reload • 3%–3.8% Vibed load fee
+              <div className="mt-1.5 font-mono text-lg font-semibold tabular-nums text-zinc-950">
+                Live Quote
               </div>
+              <div className="font-mono text-xs text-zinc-500">
+                $0.00 on Solana &amp; CCTP V2
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-500">
+                Shown upfront before you pay. Repeat top-ups start at $9.00.
+              </p>
             </div>
+          </div>
+
+          <div className="mt-4 rounded-lg border border-zinc-200 bg-zinc-50/70 p-3.5 text-xs leading-relaxed text-zinc-600">
+            <span className="font-medium text-zinc-900">Worked example: </span>
+            Loading <span className="font-mono tabular-nums">$100.00</span> onto
+            a new Online card costs{" "}
+            <span className="font-mono tabular-nums">$10.05</span> (one-time
+            card) + <span className="font-mono tabular-nums">$3.90</span> (load
+            fee) = <span className="font-mono tabular-nums">$113.95</span>{" "}
+            total, and your card receives the full{" "}
+            <span className="font-mono font-medium tabular-nums text-zinc-950">
+              $100.00
+            </span>
+            . Your next <span className="font-mono tabular-nums">$100.00</span>{" "}
+            reload costs only{" "}
+            <span className="font-mono tabular-nums">$103.90</span>.
           </div>
         </section>
       </main>

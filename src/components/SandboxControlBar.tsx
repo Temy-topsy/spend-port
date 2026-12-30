@@ -272,7 +272,7 @@ export function SandboxControlBar({ card, onRefresh }: SandboxControlBarProps) {
       </div>
 
       {/* Action Buttons */}
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-wrap gap-2.5">
         {(card.status === "activation_pending" || card.status === "issuing") &&
         isIssued ? (
           <button

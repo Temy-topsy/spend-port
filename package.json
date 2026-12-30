@@ -9,7 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@circle-fin/adapter-solana": "^1.8.7",
     "@circle-fin/adapter-viem-v2": "^1.20.7",
     "@circle-fin/bridge-kit": "^1.17.7",
     "@solana/web3.js": "^1.99.0",
