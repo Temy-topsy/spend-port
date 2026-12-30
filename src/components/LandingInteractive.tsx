@@ -102,14 +102,17 @@ export function DemoActionButton({
 
 export function LandingHeroCtas() {
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <Link
         href="/auth"
-        className="sp-btn-primary inline-flex min-h-[52px] items-center justify-center px-5 text-[16px] whitespace-nowrap no-underline"
+        className="sp-btn-primary inline-flex min-h-[52px] w-full items-center justify-center px-6 text-[16px] whitespace-nowrap no-underline sm:w-auto"
       >
         Create my pay link
       </Link>
-      <DemoActionButton variant="dark" label="Try the demo, no sign-up" />
+      <DemoActionButton
+        variant="dark"
+        label="Try the demo, no sign-up"
+      />
     </div>
   );
 }
@@ -214,7 +217,7 @@ export function LandingQuoteWidget() {
       <div
         role="group"
         aria-label="Network"
-        className="grid grid-cols-2 gap-2"
+        className="grid grid-cols-1 gap-2 sm:grid-cols-2"
       >
         {PREVIEW_CHAINS.map((chain) => {
           const active = selected.id === chain.id;

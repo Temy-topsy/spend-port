@@ -405,7 +405,7 @@ export function DashboardClient({
         </main>
       ) : (
         /* Funded Dashboard Layout */
-        <main className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 pb-16 pt-5 sm:gap-10 sm:px-10 sm:pt-7">
+        <main className="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 pb-20 pt-7 sm:gap-12 sm:px-10 sm:pt-10">
           <JudgeWalkthroughBanner
             hasCardFunded={Boolean(card.vibed_card_id)}
             hasTestPurchase={hasTestPurchase}

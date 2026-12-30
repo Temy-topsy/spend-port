@@ -738,7 +738,7 @@ export function CrossChainPaySheet({
             <div
               role="group"
               aria-labelledby="pay-from-label"
-              className="grid grid-cols-2 gap-2"
+              className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
             >
               {NETWORK_OPTIONS.map((net) => {
                 const selected = sourceChain === net.id;
@@ -748,8 +748,8 @@ export function CrossChainPaySheet({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => handleSelectNetwork(net)}
-                    className={`flex min-h-[48px] items-center justify-between gap-1.5 rounded-[10px] border px-3.5 text-[15px] text-[#0A0A0A] ${
-                      net.id === "solana" ? "col-span-2" : ""
+                    className={`flex min-h-[52px] items-center justify-between gap-2 rounded-[10px] border px-4 text-[15px] text-[#0A0A0A] ${
+                      net.id === "solana" ? "sm:col-span-2" : ""
                     } ${
                       selected
                         ? "border-[#4B53FF] bg-[#ECEDFF] shadow-[inset_0_0_0_1px_#4B53FF]"
