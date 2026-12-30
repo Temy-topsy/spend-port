@@ -3,19 +3,19 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Loader2, ShieldCheck, Sparkles } from "lucide-react";
+import { calculatePaymentFees, CARD_FEES, formatUsd } from "@/lib/fees";
 
 type PreviewChain = {
-  id: "tron" | "base" | "arbitrum" | "polygon";
+  id: "base" | "tron" | "arbitrum" | "polygon";
   label: string;
-  token: "USDT" | "USDC";
+  token: "USDC" | "USDT";
 };
 
 const PREVIEW_CHAINS: PreviewChain[] = [
-  { id: "tron", label: "Tron USDT", token: "USDT" },
-  { id: "base", label: "Base USDC", token: "USDC" },
-  { id: "arbitrum", label: "Arbitrum USDC", token: "USDC" },
-  { id: "polygon", label: "Polygon USDC", token: "USDC" },
+  { id: "base", label: "Base", token: "USDC" },
+  { id: "tron", label: "Tron", token: "USDT" },
+  { id: "arbitrum", label: "Arbitrum", token: "USDC" },
+  { id: "polygon", label: "Polygon", token: "USDC" },
 ];
 
 interface MetricsData {
@@ -25,13 +25,11 @@ interface MetricsData {
 }
 
 interface QuotePreview {
-  destinationAmountUsdc: number;
   bridgeFeeUsd: number;
   estimatedSeconds: number;
-  routeLabel: string;
 }
 
-export function LandingMetricsPill() {
+export function LandingMetricsLine() {
   const [metrics, setMetrics] = useState<MetricsData | null>(null);
 
   useEffect(() => {
@@ -43,82 +41,81 @@ export function LandingMetricsPill() {
       .catch(() => null);
   }, []);
 
+  if (!metrics) {
+    return (
+      <p className="text-[15px] leading-[1.5] text-[#C3C6F5]">
+        Running live in the Vibed sandbox.
+      </p>
+    );
+  }
+
   return (
-    <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 font-mono text-[11px] tabular-nums text-zinc-600">
-      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-      <span>Solana USDC Settlement</span>
-      <span className="text-zinc-300">•</span>
-      <span>
-        {metrics ? `${metrics.cardsIssued} cards issued` : "Live Sandbox"}
-      </span>
-      {metrics ? (
-        <>
-          <span className="text-zinc-300">•</span>
-          <span>{metrics.verifiedWebhooksIngested} verified webhooks</span>
-        </>
-      ) : null}
-    </div>
+    <p className="text-[15px] leading-[1.5] tabular-nums text-[#C3C6F5]">
+      {metrics.cardsIssued} {metrics.cardsIssued === 1 ? "card" : "cards"}{" "}
+      issued and {metrics.verifiedWebhooksIngested}{" "}
+      {metrics.verifiedWebhooksIngested === 1 ? "webhook" : "webhooks"} verified
+      in the sandbox so far.
+    </p>
   );
 }
 
-export function LandingCtaButtons() {
+export function DemoActionButton({
+  variant = "dark",
+  label = "Try the demo, no sign-up",
+}: {
+  variant?: "dark" | "light";
+  label?: string;
+}) {
   const router = useRouter();
-  const [loadingDemo, setLoadingDemo] = useState(false);
-  const [demoError, setDemoError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  async function handleDemoStart() {
-    setDemoError(null);
-    setLoadingDemo(true);
+  async function handleDemo() {
+    setLoading(true);
     try {
       const res = await fetch("/api/auth/demo", { method: "POST" });
       const json = await res.json();
-      if (!res.ok) {
-        setDemoError(json?.error?.message ?? "Unable to start demo");
-        return;
+      if (res.ok) {
+        router.push(json.redirectTo ?? "/dashboard");
+        router.refresh();
       }
-      router.push(json.redirectTo ?? "/onboarding");
-      router.refresh();
-    } catch {
-      setDemoError("Network error starting demo session");
     } finally {
-      setLoadingDemo(false);
+      setLoading(false);
     }
   }
 
   return (
-    <div>
-      <div className="flex flex-wrap items-center gap-3">
-        <Link
-          href="/auth"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#111827] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#27272A]"
-        >
-          <span>Create My Pay Link</span>
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+    <button
+      type="button"
+      onClick={() => void handleDemo()}
+      disabled={loading}
+      className={
+        variant === "light"
+          ? "sp-btn-secondary inline-flex min-h-[52px] items-center justify-center px-5 text-[16px] whitespace-nowrap"
+          : "sp-btn-dark inline-flex min-h-[52px] items-center justify-center px-5 text-[16px] whitespace-nowrap"
+      }
+    >
+      {loading ? "Opening demo…" : label}
+    </button>
+  );
+}
 
-        <button
-          type="button"
-          onClick={handleDemoStart}
-          disabled={loadingDemo}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-zinc-200 bg-white px-5 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 disabled:opacity-50"
-        >
-          {loadingDemo ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Sparkles className="h-4 w-4 text-zinc-700" />
-          )}
-          <span>Instant Judge / Voter Demo</span>
-        </button>
-      </div>
-      {demoError ? (
-        <p className="mt-2 text-xs text-red-600">{demoError}</p>
-      ) : null}
+export function LandingHeroCtas() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Link
+        href="/auth"
+        className="sp-btn-primary inline-flex min-h-[52px] items-center justify-center px-5 text-[16px] whitespace-nowrap no-underline"
+      >
+        Create my pay link
+      </Link>
+      <DemoActionButton variant="dark" label="Try the demo, no sign-up" />
     </div>
   );
 }
 
 export function LandingQuoteWidget() {
-  const [selected, setSelected] = useState<PreviewChain>(PREVIEW_CHAINS[1]);
+  const [isFirstPayment, setIsFirstPayment] = useState(false);
+  const [selected, setSelected] = useState<PreviewChain>(PREVIEW_CHAINS[0]);
   const [amountInput, setAmountInput] = useState("100");
   const [quote, setQuote] = useState<QuotePreview | null>(null);
   const [loading, setLoading] = useState(false);
@@ -152,9 +149,12 @@ export function LandingQuoteWidget() {
           return;
         }
         const json = await res.json();
-        setQuote(json.quote as QuotePreview);
+        setQuote({
+          bridgeFeeUsd: json.quote?.bridgeFeeUsd ?? 0,
+          estimatedSeconds: json.quote?.estimatedSeconds ?? 15,
+        });
       } catch {
-        // Ignore abort/network errors in preview
+        // Silent fallback on abort/error
       } finally {
         setLoading(false);
       }
@@ -166,94 +166,128 @@ export function LandingQuoteWidget() {
     };
   }, [selected, amountNum, validAmount]);
 
+  const fees = calculatePaymentFees({
+    amountUsd: validAmount ? amountNum : 0,
+    cardType: "online",
+    isFirstPayment,
+    bridgeFeeUsd: quote?.bridgeFeeUsd ?? 0,
+  });
+
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-6">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-zinc-900">
-          Live Cross-Chain Quote
-        </span>
-        <span className="rounded-full bg-zinc-100 px-2 py-0.5 font-mono text-[11px] text-zinc-600">
-          → Solana USDC
-        </span>
-      </div>
+    <div className="flex flex-col gap-[18px] rounded-[16px] bg-[#FFFFFF] p-6 text-[#0A0A0A] shadow-[0_24px_60px_rgba(6,6,14,0.38)]">
+      <h2 className="font-heading text-[20px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#0A0A0A]">
+        See what lands on your card
+      </h2>
 
-      <div className="mt-4 grid grid-cols-2 gap-1.5">
-        {PREVIEW_CHAINS.map((chain) => (
-          <button
-            key={chain.id}
-            type="button"
-            onClick={() => setSelected(chain)}
-            className={`min-h-[38px] rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
-              selected.id === chain.id
-                ? "border-zinc-900 bg-zinc-900 text-white"
-                : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300"
-            }`}
-          >
-            {chain.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-4">
-        <label
-          htmlFor="landing-quote-amount"
-          className="text-xs font-medium text-zinc-600"
+      <div
+        role="group"
+        aria-label="Which payment"
+        className="grid grid-cols-2 gap-1 rounded-[10px] bg-[#F1F1F5] p-1"
+      >
+        <button
+          type="button"
+          aria-pressed={!isFirstPayment}
+          onClick={() => setIsFirstPayment(false)}
+          className={`min-h-[44px] rounded-[7px] text-[15px] font-semibold ${
+            !isFirstPayment
+              ? "bg-[#FFFFFF] text-[#0A0A0A] shadow-[0_1px_2px_rgba(10,10,20,0.14)]"
+              : "bg-transparent text-[#5B5D6B]"
+          }`}
         >
-          You send ({selected.label})
-        </label>
-        <div className="relative mt-1.5">
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-sm text-zinc-500">
+          Later payments
+        </button>
+        <button
+          type="button"
+          aria-pressed={isFirstPayment}
+          onClick={() => setIsFirstPayment(true)}
+          className={`min-h-[44px] rounded-[7px] text-[15px] font-semibold ${
+            isFirstPayment
+              ? "bg-[#FFFFFF] text-[#0A0A0A] shadow-[0_1px_2px_rgba(10,10,20,0.14)]"
+              : "bg-transparent text-[#5B5D6B]"
+          }`}
+        >
+          First payment
+        </button>
+      </div>
+
+      <div
+        role="group"
+        aria-label="Network"
+        className="grid grid-cols-2 gap-2"
+      >
+        {PREVIEW_CHAINS.map((chain) => {
+          const active = selected.id === chain.id;
+          return (
+            <button
+              key={chain.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setSelected(chain)}
+              className={`flex min-h-[48px] items-center justify-between gap-1.5 rounded-[10px] border px-3 text-[15px] text-[#0A0A0A] ${
+                active
+                  ? "border-[#4B53FF] bg-[#ECEDFF] shadow-[inset_0_0_0_1px_#4B53FF]"
+                  : "border-[#CFD0DA] bg-[#FFFFFF] hover:bg-[#F1F1F5]"
+              }`}
+            >
+              <strong className="font-semibold">{chain.label}</strong>
+              <span className="text-[#5B5D6B]">{chain.token}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <label className="flex flex-col gap-1.5 text-[15px] font-semibold text-[#0A0A0A]">
+        Lands on your card
+        <span className="flex h-[56px] items-center gap-1.5 rounded-[10px] border border-[#CFD0DA] bg-[#FFFFFF] px-4">
+          <span className="font-heading text-[22px] font-semibold text-[#5B5D6B]">
             $
           </span>
           <input
-            id="landing-quote-amount"
             type="number"
+            inputMode="decimal"
             min={5}
             max={5000}
             value={amountInput}
             onChange={(e) => setAmountInput(e.target.value)}
-            className="min-h-[44px] w-full rounded-lg border border-zinc-200 bg-white pl-7 pr-16 font-mono text-base font-medium tabular-nums text-zinc-950 focus:border-zinc-400 focus:outline-none"
+            className="w-full min-w-0 flex-1 border-0 bg-transparent font-heading text-[22px] font-semibold tabular-nums text-[#0A0A0A] outline-none"
           />
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs text-zinc-400">
-            {selected.token}
-          </span>
-        </div>
-      </div>
+          <span className="font-normal text-[#5B5D6B]">{selected.token}</span>
+        </span>
+      </label>
 
-      <div className="mt-4 space-y-2 rounded-lg border border-zinc-200 bg-zinc-50 p-3.5 text-xs">
-        <div className="flex items-center justify-between text-zinc-600">
-          <span>Estimated Bridge Fee</span>
-          <span className="font-mono tabular-nums text-zinc-900">
-            {loading
-              ? "…"
-              : quote
-                ? `$${quote.bridgeFeeUsd.toFixed(2)}`
-                : "$0.00"}
-          </span>
-        </div>
-        <div className="flex items-center justify-between text-zinc-600">
-          <span>Estimated Arrival</span>
-          <span className="font-mono tabular-nums text-zinc-900">
-            {loading ? "…" : quote ? `~${quote.estimatedSeconds}s` : "~15s"}
-          </span>
-        </div>
-        <div className="flex items-center justify-between border-t border-zinc-200 pt-2 font-medium text-zinc-950">
-          <span>Lands on Solana Card</span>
-          <span className="font-mono text-sm tabular-nums">
-            {loading
-              ? "Quoting…"
-              : quote
-                ? `$${quote.destinationAmountUsdc.toFixed(2)} USDC`
-                : validAmount
-                  ? `$${amountNum.toFixed(2)} USDC`
-                  : "—"}
-          </span>
-        </div>
-      </div>
+      <div className="flex flex-col gap-2 text-[15px]">
+        {isFirstPayment ? (
+          <div className="flex items-baseline justify-between gap-4">
+            <span className="text-[#5B5D6B]">Card creation, once</span>
+            <span className="tabular-nums text-[#0A0A0A]">
+              +{formatUsd(fees.cardIssueFeeUsd)}
+            </span>
+          </div>
+        ) : null}
 
-      <div className="mt-3 flex items-center gap-1.5 font-mono text-[11px] text-zinc-400">
-        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-        <span>One persistent card • $0 repeat issuance fee</span>
+        <div className="flex items-baseline justify-between gap-4">
+          <span className="text-[#5B5D6B]">
+            Card load fee ({CARD_FEES.online.loadRateLabel})
+          </span>
+          <span className="tabular-nums text-[#0A0A0A]">
+            +{formatUsd(fees.loadFeeUsd)}
+          </span>
+        </div>
+
+        <div className="mt-1 flex items-baseline justify-between gap-3 border-t border-[#E3E4EA] pt-3">
+          <span className="text-[16px] font-semibold text-[#0A0A0A]">
+            Client sends
+          </span>
+          <span className="font-heading text-[26px] font-semibold tracking-[-0.02em] tabular-nums text-[#0A0A0A]">
+            {validAmount ? formatUsd(fees.totalPayUsd) : "—"}
+          </span>
+        </div>
+
+        <span className="text-[#5B5D6B]">
+          {loading
+            ? "Checking live rate…"
+            : `In about ${quote?.estimatedSeconds ?? 15} seconds. Online Card rate.`}
+        </span>
       </div>
     </div>
   );

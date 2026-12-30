@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { TopNav } from "@/components/TopNav";
 import { OnboardingForm } from "./OnboardingForm";
 
 async function OnboardingGate() {
@@ -24,34 +23,22 @@ async function OnboardingGate() {
     redirect("/dashboard");
   }
 
-  return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-8">
-      <h1 className="text-[28px] font-semibold tracking-[-0.02em] text-zinc-950">
-        Set up your SpendPort card
-      </h1>
-      <p className="mt-2 mb-6 text-sm leading-relaxed text-zinc-600">
-        Claim your personal handle and choose your virtual Mastercard tier.
-      </p>
-      <OnboardingForm />
-    </div>
-  );
+  return <OnboardingForm />;
 }
 
 export default function OnboardingPage() {
   return (
-    <div className="min-h-screen bg-[#FAFAFA]">
-      <TopNav />
-      <main className="mx-auto max-w-[540px] px-4 py-12">
-        <Suspense
-          fallback={
-            <div className="rounded-xl border border-zinc-200 bg-white p-8 text-sm text-zinc-500">
-              Loading your account…
-            </div>
-          }
-        >
-          <OnboardingGate />
-        </Suspense>
-      </main>
-    </div>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F9F9F9] px-5 py-12">
+          <div className="mx-auto max-w-[440px] space-y-4">
+            <div className="h-10 w-52 rounded-[10px] bg-[#E6E7EE]" />
+            <div className="h-14 w-full rounded-[10px] bg-[#E6E7EE]" />
+          </div>
+        </div>
+      }
+    >
+      <OnboardingGate />
+    </Suspense>
   );
 }

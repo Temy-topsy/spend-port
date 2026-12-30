@@ -1,35 +1,255 @@
 @import "tailwindcss";
 
+/* Local brand fonts (SIL Open Font License) */
+@font-face {
+  font-family: "Manrope";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/manrope-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/manrope-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/manrope-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/dm-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/dm-sans-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/dm-sans-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-500.woff2") format("woff2");
+}
+
+/* SpendPort design tokens (5-specs/tokens.css) */
 :root {
-  --bg-canvas: #fafafa;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f4f4f5;
-  --border-default: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --text-primary: #09090b;
-  --text-secondary: #52525b;
-  --text-muted: #a1a1aa;
-  --accent-primary: #111827;
-  --accent-hover: #27272a;
-  --status-success: #059669;
-  --status-warning: #d97706;
-  --status-error: #dc2626;
-  --card-obsidian: #121316;
+  /* brand */
+  --blue: #4b53ff;
+  --blue-deep: #343bd6;
+  --midnight: #14163f;
+  --periwinkle: #a9aeff;
+  --mist: #ecedff;
+  /* base */
+  --black: #0a0a0a;
+  --white: #f9f9f9;
+  --panel: #ffffff;
+  --grey-text: #5b5d6b;
+  --grey-on-dark: #c9cad6;
+  --line: #e3e4ea;
+  --line-control: #cfd0da;
+  --quiet: #f1f1f5;
+  /* status */
+  --amber: #8a4b00;
+  --amber-bg: #fff3dc;
+  --red: #b4232f;
+  --red-bg: #fdecee;
+  /* supporting shades */
+  --switch-track: #eaeaf1;
+  --radio-empty: #8c8e9c;
+  --step-empty: #c4c5d0;
+  --red-border: #e5b7bb;
+  --loading: #e6e7ee;
+  --loading-card: #dadbe6;
+  --hover-on-dark: #26262e;
+  --border-on-dark: #4a4b57;
+  --text-on-midnight: #c3c6f5;
+  --text-on-frozen: #3d4070;
+  --border-on-blue: #c9ccff;
+  --code-text: #d5d6e0;
+  --grey-fog: #a3a5b5;
+  /* overlay & shadows */
+  --overlay: rgba(6, 6, 14, 0.5);
+  --shadow-quote: 0 24px 60px rgba(6, 6, 14, 0.38);
+  --shadow-card-on-image: 0 30px 70px rgba(0, 0, 0, 0.5);
+  --shadow-switch: 0 1px 2px rgba(10, 10, 20, 0.14);
+  /* card states */
+  --card-inactive: #26284f;
+  --card-frozen: #dde0ff;
+  --card-closed: #e3e4ea;
+  /* typography */
+  --font-heading: "Manrope", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  /* shape */
+  --radius-label: 6px;
+  --radius-control: 10px;
+  --radius-panel: 14px;
+  --radius-card: 16px;
+  --height-button: 48px;
+  --height-button-small: 44px;
+  --height-button-large: 52px;
 }
 
 @theme inline {
-  --color-background: var(--bg-canvas);
-  --color-foreground: var(--text-primary);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--white);
+  --color-foreground: var(--black);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
+html,
 body {
-  background: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+::placeholder {
+  color: var(--grey-text);
+  font-weight: 400;
+  opacity: 1;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+a,
+label {
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Primary, secondary, dark, danger & text buttons matching brand board */
+.sp-btn-primary {
+  background: var(--blue);
+  color: var(--panel);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+.sp-btn-primary:hover:not(:disabled) {
+  background: var(--blue-deep);
+  color: var(--panel);
+}
+.sp-btn-primary:active:not(:disabled) {
+  background: var(--midnight);
+}
+.sp-btn-primary:disabled {
+  background: var(--line);
+  color: var(--grey-text);
+  cursor: not-allowed;
+}
+
+.sp-btn-secondary {
+  background: var(--panel);
+  color: var(--black);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+.sp-btn-secondary:hover:not(:disabled) {
+  background: var(--quiet);
+  color: var(--black);
+}
+.sp-btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sp-btn-dark {
+  background: var(--black);
+  color: var(--white);
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+.sp-btn-dark:hover:not(:disabled) {
+  background: var(--hover-on-dark);
+  color: var(--white);
+}
+
+.sp-btn-danger {
+  background: var(--panel);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+.sp-btn-danger:hover:not(:disabled) {
+  background: var(--red-bg);
+}
+.sp-btn-danger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sp-btn-text {
+  background: transparent;
+  color: var(--blue-deep);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+.sp-btn-text:hover:not(:disabled) {
+  background: var(--quiet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }

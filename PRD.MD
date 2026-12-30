@@ -113,7 +113,7 @@ Build modular, reusable React components under `src/components/`:
    * **"Simulate Purchase"** dropdown/buttons (`POST /sandbox/cards/{id}/transactions`) with presets like `$15.00 Spotify (Approve)` and `$500.00 Over-Limit (Decline)`.
    * **"Get Apple/Google Pay Code"** button (`POST /cards/{id}/wallet-code`).
    * **"Freeze / Close Card"** controls.
-   * **"Judge Reset"** button (`POST /sandbox/reset` or session reset) to let judges replay from a clean state.
+   * **"Reset"** button (`POST /sandbox/reset` or session reset) to let judges replay from a clean state.
 7. **`ActivityFeed`**: Chronological ledger of cross-chain deposits, card top-ups, purchases, declines (with exact decline reason), and refunds, showing clickable BaseScan / Solana Devnet Explorer links when funded via On-Chain Testnet mode.
 8. **`WebhookInspectorDrawer`**: Slide-over drawer (accessible from a subtle `"Webhooks (N)"` button in the dashboard header) displaying live ingested Vibed webhook events (`payment.completed`, `card.issued`, `topup.completed`, `card.transaction`, `card.otp`), timestamp, HTTP status, green **`HMAC-SHA256 Verified`** badge (`X-Vibed-Signature`), and expandable formatted JSON payload.
 9. **`JudgeWalkthroughBanner`**: Collapsible 3-step checklist strip at the top of the dashboard ("1. Copy or open your pay link -> 2. Run a cross-chain deposit -> 3. Activate card & simulate a purchase while watching verified webhooks") so judges and voters finish the core loop in under 60 seconds.

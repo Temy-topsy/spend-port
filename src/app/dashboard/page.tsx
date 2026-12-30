@@ -75,15 +75,31 @@ async function DashboardLoader() {
   );
 }
 
+function DashboardSkeleton() {
+  return (
+    <div className="min-h-screen bg-[#F9F9F9]">
+      <div className="h-[68px] border-b border-[#E3E4EA] bg-[#FFFFFF]" />
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 py-7 sm:px-10">
+        <div className="h-14 w-full rounded-[14px] bg-[#E6E7EE]" />
+        <div className="flex flex-wrap gap-10">
+          <div className="flex flex-[1_1_440px] flex-col gap-6">
+            <div className="h-16 w-56 rounded-[12px] bg-[#E6E7EE]" />
+            <div className="h-36 w-full rounded-[14px] bg-[#E6E7EE]" />
+          </div>
+          <div
+            className="w-full flex-[0_1_420px] rounded-[16px] bg-[#DADBE6]"
+            style={{ aspectRatio: "1.586 / 1" }}
+          />
+        </div>
+        <div className="h-64 w-full rounded-[14px] bg-[#E6E7EE]" />
+      </div>
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#FAFAFA] p-8 text-sm text-zinc-500">
-          Loading dashboard…
-        </div>
-      }
-    >
+    <Suspense fallback={<DashboardSkeleton />}>
       <DashboardLoader />
     </Suspense>
   );

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, ExternalLink, Share2 } from "lucide-react";
 
 interface PayLinkShareCardProps {
   username: string;
@@ -14,8 +13,9 @@ export function PayLinkShareCard({ username }: PayLinkShareCardProps) {
   const origin =
     typeof window !== "undefined"
       ? window.location.origin
-      : process.env.NEXT_PUBLIC_APP_URL || "https://spendport.vercel.app";
+      : process.env.NEXT_PUBLIC_APP_URL || "https://spend-port.vercel.app";
 
+  const cleanHost = origin.replace(/^https?:\/\//, "").replace(/\/+$/, "");
   const payPath = `/pay/${username}`;
   const fullUrl = `${origin.replace(/\/+$/, "")}${payPath}`;
 
@@ -23,66 +23,74 @@ export function PayLinkShareCard({ username }: PayLinkShareCardProps) {
     try {
       await navigator.clipboard.writeText(fullUrl);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       // Ignore clipboard failure
     }
   }
 
-  const shareText = encodeURIComponent(
-    `Pay me directly onto my Solana virtual card from Tron USDT or EVM USDC: ${fullUrl}`
-  );
-
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-base font-medium text-zinc-900">
-            Your Permanent Pay Link
-          </h2>
-          <p className="text-xs text-zinc-500">
-            Share this link with clients or use it to reload your card from any
-            chain.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#111827] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#27272A]"
-          >
-            {copied ? (
-              <Check className="h-3.5 w-3.5 text-emerald-400" />
-            ) : (
-              <Copy className="h-3.5 w-3.5" />
-            )}
-            <span>{copied ? "Copied" : "Copy Link"}</span>
-          </button>
-
-          <a
-            href={`https://twitter.com/intent/tweet?text=${shareText}`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
-          >
-            <Share2 className="h-3.5 w-3.5" />
-            <span>Share on X</span>
-          </a>
-
-          <Link
-            href={payPath}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            <span>Open Checkout</span>
-          </Link>
-        </div>
+    <section
+      aria-label="Your pay link"
+      className="flex flex-col gap-3.5 rounded-[14px] border border-[#E3E4EA] bg-[#FFFFFF] p-5 sm:p-6"
+    >
+      <div className="flex flex-col gap-1">
+        <h2 className="font-heading text-[18px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#0A0A0A]">
+          Your pay link
+        </h2>
+        <span className="break-all text-[16px] sm:text-[18px]">
+          <span className="text-[#5B5D6B]">{cleanHost}/pay/</span>
+          <strong className="font-semibold text-[#0A0A0A]">{username}</strong>
+        </span>
       </div>
 
-      <div className="mt-3 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-xs text-zinc-700 break-all">
-        {fullUrl}
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-live="polite"
+          className="sp-btn-primary flex min-h-[48px] min-w-[124px] flex-1 items-center justify-center gap-2 px-4 text-[16px] whitespace-nowrap"
+        >
+          {copied ? (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4.5 10.5l3.7 3.7 7.3-8" />
+            </svg>
+          ) : (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="7" y="7" width="9.5" height="9.5" rx="2" />
+              <path d="M13 7V5.5a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2H7" />
+            </svg>
+          )}
+          <span>{copied ? "Copied" : "Copy link"}</span>
+        </button>
+
+        <Link
+          href={payPath}
+          className="sp-btn-secondary flex min-h-[48px] min-w-[110px] flex-1 items-center justify-center px-5 text-[16px] whitespace-nowrap no-underline"
+        >
+          Preview
+        </Link>
       </div>
-    </div>
+    </section>
   );
 }
