@@ -63,12 +63,6 @@ export default function HomePage() {
               Spend it on one card.
             </h1>
 
-            <p className="max-w-[520px] text-[17px] leading-[1.55] text-[#C9CAD6] sm:text-[20px]">
-              Share one link. Clients pay in USDT or USDC from Tron, Base,
-              Arbitrum, Polygon, or Solana, and it lands on your virtual USD
-              Mastercard. No Solana wallet needed.
-            </p>
-
             <div className="pt-1">
               <LandingHeroCtas />
             </div>
@@ -220,218 +214,347 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Section 3: Full-Bleed Quiet Cool Gray (#F1F1F5) — Transparent Fees */}
+        {/* Section 3: Full-Bleed Quiet Cool Gray (#F1F1F5) — Fee Breakdown */}
         <section id="fees" className="bg-[#F1F1F5] py-20 sm:py-32">
-          <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-10 px-6 sm:px-12 lg:grid-cols-2 lg:gap-[72px]">
-            <div className="flex max-w-[460px] flex-col gap-4">
-              <h2 className="font-heading text-[32px] font-semibold leading-[1.08] tracking-[-0.028em] text-[#0A0A0A] sm:text-[44px]">
-                Pay for the card once
-              </h2>
-              <p className="text-[17px] leading-[1.55] text-[#5B5D6B]">
-                Your first payment includes the one-time card fee. After that,
-                you only pay the load fee, so the full USD amount lands on your
-                card every time.
-              </p>
+          <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-6 sm:px-12 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              <div className="flex flex-col gap-4">
+                <h2 className="font-heading text-[32px] font-semibold leading-[1.08] tracking-[-0.028em] text-[#0A0A0A] sm:text-[44px]">
+                  Pay for the card once
+                </h2>
+                <p className="text-[17px] leading-[1.55] text-[#5B5D6B]">
+                  Your first payment includes the one-time card fee. After that,
+                  you only pay the load fee, so the full USD amount lands on
+                  your card every time.
+                </p>
+              </div>
+
+              <div className="overflow-hidden rounded-[14px] border border-[#D8DCFF] shadow-[0_12px_30px_rgba(75,83,255,0.10)]">
+                <img
+                  src="/images/round-arches-light.jpg"
+                  alt=""
+                  className="h-[180px] w-full object-cover object-center sm:h-[200px]"
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col gap-4 rounded-[16px] border border-[#E3E4EA] bg-[#FFFFFF] p-6 sm:p-8">
-              <table className="w-full border-separate border-spacing-0 text-[16px]">
-                <thead>
-                  <tr>
-                    <th
-                      scope="col"
-                      className="w-[46%] border-b border-[#0A0A0A] pb-3 text-left text-[15px] font-semibold"
-                    >
-                      To load $100.00
-                    </th>
-                    <th
-                      scope="col"
-                      className="w-[27%] border-b border-[#0A0A0A] pb-3 text-right text-[15px] font-semibold"
-                    >
-                      First
-                    </th>
-                    <th
-                      scope="col"
-                      className="w-[27%] border-b border-[#0A0A0A] pb-3 text-right text-[15px] font-semibold"
-                    >
-                      After
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th
-                      scope="row"
-                      className="border-b border-[#E3E4EA] py-3.5 text-left font-normal"
-                    >
-                      Card creation
-                    </th>
-                    <td className="border-b border-[#E3E4EA] py-3.5 text-right tabular-nums">
-                      {formatUsd(firstOnline.cardIssueFeeUsd)}
-                    </td>
-                    <td className="border-b border-[#E3E4EA] py-3.5 text-right tabular-nums">
-                      $0.00
-                    </td>
-                  </tr>
-                  <tr>
-                    <th
-                      scope="row"
-                      className="border-b border-[#E3E4EA] py-3.5 text-left font-normal"
-                    >
-                      Load fee ({CARD_FEES.online.loadRateLabel})
-                    </th>
-                    <td className="border-b border-[#E3E4EA] py-3.5 text-right tabular-nums">
-                      {formatUsd(firstOnline.loadFeeUsd)}
-                    </td>
-                    <td className="border-b border-[#E3E4EA] py-3.5 text-right tabular-nums">
-                      {formatUsd(laterOnline.loadFeeUsd)}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th
-                      scope="row"
-                      className="border-b border-[#E3E4EA] py-3.5 text-left font-normal"
-                    >
-                      Lands on your card
-                    </th>
-                    <td className="border-b border-[#E3E4EA] py-3.5 text-right tabular-nums">
+            <div
+              className="rounded-[18px] border border-[#E3E4EA] p-6 shadow-[0_14px_40px_rgba(20,22,63,0.06)] sm:p-8 lg:col-span-7"
+              style={{
+                background:
+                  "linear-gradient(148deg, #FFFFFF 52%, #ECEDFF 52.2%)",
+              }}
+            >
+              <div className="flex flex-col gap-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-heading text-[18px] font-semibold text-[#0A0A0A]">
+                    Example: load $100.00 onto Online Card
+                  </span>
+                  <span className="text-[13px] font-medium text-[#5B5D6B]">
+                    Online Card
+                  </span>
+                </div>
+
+                {/* Two comparison cards side by side */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {/* First Payment */}
+                  <div className="flex flex-col justify-between gap-4 rounded-[12px] border border-[#E3E4EA] bg-[#F7F8FC] p-5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-[15px] font-semibold text-[#0A0A0A]">
+                        First payment
+                      </span>
+                      <span className="text-[12px] font-medium text-[#5B5D6B]">
+                        Creates card
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-2.5 text-[14px]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[#5B5D6B]">Card creation</span>
+                        <span className="font-semibold tabular-nums text-[#0A0A0A]">
+                          {formatUsd(firstOnline.cardIssueFeeUsd)}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[#5B5D6B]">
+                          Load ({CARD_FEES.online.loadRateLabel})
+                        </span>
+                        <span className="font-semibold tabular-nums text-[#0A0A0A]">
+                          {formatUsd(firstOnline.loadFeeUsd)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-baseline justify-between border-t border-[#E3E4EA] pt-3">
+                      <span className="text-[13px] font-medium text-[#5B5D6B]">
+                        Total sent
+                      </span>
+                      <span className="font-heading text-[22px] font-semibold tabular-nums text-[#0A0A0A]">
+                        {formatUsd(firstOnline.totalPayUsd)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Every Reload After */}
+                  <div className="flex flex-col justify-between gap-4 rounded-[12px] border border-[#C9CEFA] border-t-2 border-t-[#4B53FF] bg-[#F4F5FF] p-5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-[15px] font-semibold text-[#14163F]">
+                        Every reload after
+                      </span>
+                      <span className="text-[12px] font-semibold text-[#343BD6]">
+                        Save $10.05
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-2.5 text-[14px]">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[#3C3E4A]">Card creation</span>
+                        <span className="font-semibold tabular-nums text-[#343BD6]">
+                          $0.00
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[#3C3E4A]">
+                          Load ({CARD_FEES.online.loadRateLabel})
+                        </span>
+                        <span className="font-semibold tabular-nums text-[#14163F]">
+                          {formatUsd(laterOnline.loadFeeUsd)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-baseline justify-between border-t border-[#D8DCFF] pt-3">
+                      <span className="text-[13px] font-medium text-[#343BD6]">
+                        Total sent
+                      </span>
+                      <span className="font-heading text-[22px] font-semibold tabular-nums text-[#14163F]">
+                        {formatUsd(laterOnline.totalPayUsd)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Midnight Settlement Bar with signature contour-corners texture */}
+                <div className="relative isolate overflow-hidden rounded-[12px] bg-[#14163F] px-5 py-4 text-[#FFFFFF]">
+                  <img
+                    src="/images/contour-corners.jpg"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-65 mix-blend-screen"
+                  />
+                  <div className="relative flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-col">
+                      <span className="text-[15px] font-semibold leading-tight">
+                        Lands on your card
+                      </span>
+                      <span className="text-[13px] text-[#C3C6F5]">
+                        Same full balance on first payment &amp; every reload
+                      </span>
+                    </div>
+                    <span className="font-heading text-[26px] font-semibold leading-none tabular-nums text-[#FFFFFF]">
                       $100.00
-                    </td>
-                    <td className="border-b border-[#E3E4EA] py-3.5 text-right tabular-nums">
-                      $100.00
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="pt-4 text-left font-semibold">
-                      Total sent
-                    </th>
-                    <td className="pt-4 text-right font-semibold tabular-nums">
-                      {formatUsd(firstOnline.totalPayUsd)}
-                    </td>
-                    <td className="pt-4 text-right font-semibold tabular-nums">
-                      {formatUsd(laterOnline.totalPayUsd)}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-              <p className="text-[14px] leading-[1.5] text-[#5B5D6B]">
-                Online Card rates shown. Tap-to-Pay Card is $20.10 once with a
-                3.0% load fee. Minimum load is $10 first time, $9 after.
-              </p>
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-[14px] leading-[1.5] text-[#5B5D6B]">
+                  Online Card rates shown. Tap-to-Pay Card is $20.10 once with a
+                  3.0% load fee. Minimum load is $10 first time, $9 after.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Section 4: Full-Bleed Dark Contrast Band (#0A0A0A) — Card Tiers */}
+        {/* Section 4: Full-Bleed Dark Contrast Band (#0A0A0A) — 3D Virtual Card Tiers */}
         <section className="bg-[#0A0A0A] py-20 text-[#F9F9F9] sm:py-32">
-          <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 sm:px-12">
-            <h2 className="font-heading text-[32px] font-semibold leading-[1.08] tracking-[-0.028em] text-[#F9F9F9] sm:text-[44px]">
-              Pick the card that fits
-            </h2>
+          <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-6 sm:px-12">
+            <div className="flex max-w-[540px] flex-col gap-3">
+              <h2 className="font-heading text-[32px] font-semibold leading-[1.08] tracking-[-0.028em] text-[#F9F9F9] sm:text-[44px]">
+                Pick the card that fits
+              </h2>
+              <p className="text-[17px] leading-[1.55] text-[#A4A6B8]">
+                Both settle in USD on Solana and reload from any supported
+                network with zero repeat card fees.
+              </p>
+            </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="flex flex-col gap-5 rounded-[16px] border border-[#26262E] bg-[#111116] p-7 sm:p-9">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex items-center gap-2.5">
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      stroke="#A9AEFF"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="10" cy="10" r="7" />
-                      <path d="M3 10h14M10 3c2.2 2 3.2 4.4 3.2 7s-1 5-3.2 7c-2.2-2-3.2-4.4-3.2-7s1-5 3.2-7z" />
-                    </svg>
-                    <h3 className="font-heading text-[22px] font-semibold tracking-[-0.015em] text-[#F9F9F9]">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+              {/* Online Card Tier with 3D-tilted Midnight Line-Pattern Card */}
+              <div className="group flex flex-col gap-7 overflow-hidden rounded-[18px] border border-[#26262E] bg-[#111116] p-7 sm:p-9">
+                <div
+                  className="relative flex min-h-[220px] items-center justify-center rounded-[14px] px-4 py-7"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 50% 45%, rgba(75,83,255,0.22), rgba(17,17,22,0.4) 70%)",
+                  }}
+                >
+                  <div
+                    className="relative isolate w-full max-w-[300px] overflow-hidden rounded-[16px] border border-white/15 bg-[#14163F] text-[#F9F9F9] shadow-[0_24px_48px_rgba(0,0,0,0.55)] transition-transform duration-300 will-change-transform [transform:perspective(900px)_rotateY(-10deg)_rotateX(6deg)_rotateZ(-2deg)] group-hover:[transform:perspective(900px)_rotateY(-2deg)_rotateX(2deg)_rotateZ(0deg)]"
+                    style={{ aspectRatio: "1.586 / 1" }}
+                  >
+                    <img
+                      src="/images/card-line-pattern.jpg"
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover opacity-[0.45] mix-blend-screen"
+                    />
+                    <div className="absolute inset-0 flex flex-col justify-between p-[8%_8.5%]">
+                      <div className="flex items-start justify-between">
+                        <BrandLogo variant="white-on-blue" height={20} />
+                        <span className="text-[11px] font-semibold tracking-wider text-[#C3C6F5]">
+                          VIRTUAL
+                        </span>
+                      </div>
+                      <div className="flex items-end justify-between">
+                        <div className="flex flex-col gap-0.5">
+                          <span className="text-[12px] text-[#C3C6F5]">
+                            Online Card
+                          </span>
+                          <span className="font-heading text-[18px] font-semibold tracking-[0.06em] tabular-nums">
+                            •••• 4821
+                          </span>
+                        </div>
+                        <span className="font-heading text-[14px] font-semibold text-[#F9F9F9]">
+                          Mastercard
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-heading text-[24px] font-semibold tracking-[-0.015em] text-[#F9F9F9]">
                       Online Card
                     </h3>
-                  </span>
-                  <span className="font-heading text-[22px] font-semibold tabular-nums text-[#F9F9F9]">
-                    $10.05
-                  </span>
+                    <span className="font-heading text-[22px] font-semibold tabular-nums text-[#F9F9F9]">
+                      $10.05
+                    </span>
+                  </div>
+                  <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[16px] text-[#C9CAD6]">
+                    {[
+                      "Subscriptions, software and online shops",
+                      "Needs only your email",
+                      "Ready after your first payment",
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="#8E94FF"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          className="mt-0.5 shrink-0"
+                        >
+                          <path d="M4.5 10.5l3.7 3.7 7.3-8" />
+                        </svg>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[16px] text-[#C9CAD6]">
-                  {[
-                    "Subscriptions, software and online shops",
-                    "Needs only your email",
-                    "Ready after your first payment",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        stroke="#A9AEFF"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                        className="mt-0.5 shrink-0"
-                      >
-                        <path d="M4.5 10.5l3.7 3.7 7.3-8" />
-                      </svg>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
-              <div className="flex flex-col gap-5 rounded-[16px] border border-[#26262E] bg-[#111116] p-7 sm:p-9">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex items-center gap-2.5">
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      stroke="#A9AEFF"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+              {/* Tap-to-Pay Card Tier with 3D-tilted Mirror-Stairs Architectural Card */}
+              <div className="group flex flex-col gap-7 overflow-hidden rounded-[18px] border border-[#26262E] bg-[#111116] p-7 sm:p-9">
+                <div
+                  className="relative flex min-h-[220px] items-center justify-center rounded-[14px] px-4 py-7"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 50% 45%, rgba(169,174,255,0.22), rgba(17,17,22,0.4) 70%)",
+                  }}
+                >
+                  <div
+                    className="relative isolate w-full max-w-[300px] overflow-hidden rounded-[16px] border border-white/20 bg-[#1B1D36] text-[#F9F9F9] shadow-[0_24px_48px_rgba(0,0,0,0.55)] transition-transform duration-300 will-change-transform [transform:perspective(900px)_rotateY(10deg)_rotateX(6deg)_rotateZ(2deg)] group-hover:[transform:perspective(900px)_rotateY(2deg)_rotateX(2deg)_rotateZ(0deg)]"
+                    style={{ aspectRatio: "1.586 / 1" }}
+                  >
+                    <img
+                      src="/images/mirror-stairs.jpg"
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover object-center opacity-75"
+                    />
+                    <div
                       aria-hidden="true"
-                    >
-                      <rect x="5.5" y="2.8" width="9" height="14.4" rx="2" />
-                      <path d="M9 14.6h2" />
-                    </svg>
-                    <h3 className="font-heading text-[22px] font-semibold tracking-[-0.015em] text-[#F9F9F9]">
+                      className="absolute inset-0 bg-gradient-to-tr from-[#0B0C1E]/90 via-[#14163F]/55 to-[#4B53FF]/25"
+                    />
+                    <div className="absolute inset-0 flex flex-col justify-between p-[8%_8.5%]">
+                      <div className="flex items-start justify-between">
+                        <BrandLogo variant="white-on-blue" height={20} />
+                        {/* Contactless tap-to-pay waves icon */}
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-wider text-white/90">
+                          <svg
+                            width="13"
+                            height="13"
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M6.5 13.5a5 5 0 0 1 0-7" />
+                            <path d="M10 15.5a8 8 0 0 1 0-11" />
+                            <path d="M13.5 17a10.5 10.5 0 0 1 0-14" />
+                          </svg>
+                          TAP
+                        </span>
+                      </div>
+                      <div className="flex items-end justify-between">
+                        <div className="flex flex-col gap-0.5">
+                          <span className="text-[12px] text-[#E4E6FF]">
+                            Tap-to-Pay Card
+                          </span>
+                          <span className="font-heading text-[18px] font-semibold tracking-[0.06em] tabular-nums">
+                            •••• 9042
+                          </span>
+                        </div>
+                        <span className="font-heading text-[14px] font-semibold text-[#F9F9F9]">
+                          Mastercard
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-heading text-[24px] font-semibold tracking-[-0.015em] text-[#F9F9F9]">
                       Tap-to-Pay Card
                     </h3>
-                  </span>
-                  <span className="font-heading text-[22px] font-semibold tabular-nums text-[#F9F9F9]">
-                    $20.10
-                  </span>
+                    <span className="font-heading text-[22px] font-semibold tabular-nums text-[#F9F9F9]">
+                      $20.10
+                    </span>
+                  </div>
+                  <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[16px] text-[#C9CAD6]">
+                    {[
+                      "Everything the Online Card does",
+                      "Works with Apple Pay and Google Pay",
+                      "Needs a mobile number",
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="#8E94FF"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          className="mt-0.5 shrink-0"
+                        >
+                          <path d="M4.5 10.5l3.7 3.7 7.3-8" />
+                        </svg>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[16px] text-[#C9CAD6]">
-                  {[
-                    "Everything the Online Card does",
-                    "Works with Apple Pay and Google Pay",
-                    "Needs a mobile number",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        stroke="#A9AEFF"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                        className="mt-0.5 shrink-0"
-                      >
-                        <path d="M4.5 10.5l3.7 3.7 7.3-8" />
-                      </svg>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </div>
