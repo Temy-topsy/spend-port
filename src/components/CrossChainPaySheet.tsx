@@ -8,6 +8,7 @@ import {
   formatUsd,
   MAX_LOAD_USD,
 } from "@/lib/fees";
+import { ChainIcon } from "@/components/ui/ChainIcon";
 
 type FundingMode = "sandbox_instant" | "testnet_cctp_v2";
 type SourceChainId = "base" | "tron" | "arbitrum" | "polygon" | "solana";
@@ -755,7 +756,20 @@ export function CrossChainPaySheet({
                         : "border-[#CFD0DA] bg-[#FFFFFF] hover:bg-[#F1F1F5]"
                     }`}
                   >
-                    <strong className="font-semibold">{net.label}</strong>
+                    <span className="flex items-center gap-2.5">
+                      <ChainIcon
+                        id={net.id}
+                        size={24}
+                        tokenOverlay={
+                          net.id === "tron"
+                            ? "usdt"
+                            : net.id === "solana"
+                              ? undefined
+                              : "usdc"
+                        }
+                      />
+                      <strong className="font-semibold">{net.label}</strong>
+                    </span>
                     <span className="text-[#5B5D6B]">{net.sublabel}</span>
                   </button>
                 );
@@ -775,13 +789,17 @@ export function CrossChainPaySheet({
                         setSourceToken(tok);
                         setRateUnavailable(false);
                       }}
-                      className={`min-h-[44px] rounded-[10px] border text-[15px] font-semibold ${
+                      className={`flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border text-[15px] font-semibold ${
                         selected
                           ? "border-[#4B53FF] bg-[#ECEDFF] text-[#343BD6]"
                           : "border-[#CFD0DA] bg-[#FFFFFF] text-[#0A0A0A] hover:bg-[#F1F1F5]"
                       }`}
                     >
-                      {tok}
+                      <ChainIcon
+                        id={tok.toLowerCase() as "usdc" | "sol" | "bonk"}
+                        size={20}
+                      />
+                      <span>{tok}</span>
                     </button>
                   );
                 })}

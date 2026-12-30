@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/ui/Primitives";
+import { ChainIcon } from "@/components/ui/ChainIcon";
 import {
   DemoActionButton,
   LandingHeroCtas,
@@ -134,17 +135,24 @@ export default function HomePage() {
               <div className="flex h-[208px] items-center justify-center overflow-hidden rounded-[14px] bg-[#F1F1F5] p-5">
                 <div className="flex w-full max-w-[270px] flex-col gap-2">
                   {[
-                    { name: "Tron", token: "USDT" },
-                    { name: "Base", token: "USDC" },
-                    { name: "Arbitrum", token: "USDC" },
+                    { id: "tron" as const, name: "Tron", token: "USDT", overlay: "usdt" as const },
+                    { id: "base" as const, name: "Base", token: "USDC", overlay: "usdc" as const },
+                    { id: "arbitrum" as const, name: "Arbitrum", token: "USDC", overlay: "usdc" as const },
                   ].map((item) => (
                     <div
                       key={item.name}
-                      className="flex justify-between rounded-[9px] border border-[#E3E4EA] bg-[#FFFFFF] px-3.5 py-2 text-[15px]"
+                      className="flex items-center justify-between rounded-[9px] border border-[#E3E4EA] bg-[#FFFFFF] px-3.5 py-2 text-[15px]"
                     >
-                      <strong className="font-semibold text-[#0A0A0A]">
-                        {item.name}
-                      </strong>
+                      <span className="flex items-center gap-2.5">
+                        <ChainIcon
+                          id={item.id}
+                          size={22}
+                          tokenOverlay={item.overlay}
+                        />
+                        <strong className="font-semibold text-[#0A0A0A]">
+                          {item.name}
+                        </strong>
+                      </span>
                       <span className="text-[#5B5D6B]">{item.token}</span>
                     </div>
                   ))}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { calculatePaymentFees, CARD_FEES, formatUsd } from "@/lib/fees";
+import { ChainIcon } from "@/components/ui/ChainIcon";
 
 type PreviewChain = {
   id: "base" | "tron" | "arbitrum" | "polygon";
@@ -229,7 +230,14 @@ export function LandingQuoteWidget() {
                   : "border-[#CFD0DA] bg-[#FFFFFF] hover:bg-[#F1F1F5]"
               }`}
             >
-              <strong className="font-semibold">{chain.label}</strong>
+              <span className="flex items-center gap-2">
+                <ChainIcon
+                  id={chain.id}
+                  size={22}
+                  tokenOverlay={chain.token === "USDT" ? "usdt" : "usdc"}
+                />
+                <strong className="font-semibold">{chain.label}</strong>
+              </span>
               <span className="text-[#5B5D6B]">{chain.token}</span>
             </button>
           );
