@@ -3,7 +3,7 @@ import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CrossChainPaySheet } from "@/components/CrossChainPaySheet";
 import { PayLinkNotFound } from "@/components/PayLinkNotFound";
-import { BrandLogo, StatusLabel } from "@/components/ui/Primitives";
+import { BrandLogo } from "@/components/ui/Primitives";
 import { usernameSchema } from "@/lib/validators";
 
 // Section 10.4: Public /pay/[username] loader exposes ONLY { username, card_type, has_active_card }
@@ -58,9 +58,6 @@ async function PublicPayLoader({
           >
             <BrandLogo variant="white-on-blue" height={28} />
           </Link>
-          <span className="inline-flex h-[26px] items-center rounded-[6px] border border-[#C9CCFF] px-[9px] text-[14px] leading-none text-[#FFFFFF]">
-            Sandbox
-          </span>
         </header>
 
         <div className="mx-auto my-auto w-full max-w-[400px]">
@@ -110,7 +107,6 @@ async function PublicPayLoader({
           >
             <BrandLogo variant="on-light" height={28} />
           </Link>
-          <StatusLabel tone="sandbox">Sandbox</StatusLabel>
         </header>
 
         <main className="mx-auto w-full max-w-[460px] px-5 pb-8 lg:px-0 lg:pb-0">

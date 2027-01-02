@@ -42,6 +42,9 @@ export function PayLinkShareCard({ username }: PayLinkShareCardProps) {
           <span className="text-[#5B5D6B]">{cleanHost}/pay/</span>
           <strong className="font-semibold text-[#0A0A0A]">{username}</strong>
         </span>
+        <p className="text-[14px] leading-[1.45] text-[#5B5D6B]">
+          Anyone with this link can send demo funds to your card.
+        </p>
       </div>
 
       <div className="flex flex-wrap gap-2">

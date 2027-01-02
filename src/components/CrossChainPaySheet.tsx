@@ -651,11 +651,11 @@ export function CrossChainPaySheet({
 
           <p className="text-[15px] leading-[1.5] text-[#5B5D6B]">
             {mode === "sandbox_instant" ? (
-              "No wallet needed. Runs in the sandbox."
+              "Demo funds only — no real money is spent or received. No wallet needed."
             ) : (
               <>
-                Sends real testnet USDC from Base Sepolia through Circle&apos;s
-                bridge. You need MetaMask and a little test ETH.{" "}
+                Uses free test USDC on Base Sepolia (no real money). Requires
+                MetaMask and test ETH.{" "}
                 <a
                   href="https://faucet.circle.com"
                   target="_blank"
@@ -919,10 +919,12 @@ export function CrossChainPaySheet({
             className="sp-btn-primary flex min-h-[56px] w-full items-center justify-center px-5 text-[16px]"
           >
             {mode === "testnet_cctp_v2"
-              ? `Connect MetaMask to pay ${
+              ? `Connect MetaMask to send ${
                   isAmountValid ? formatUsd(fees.totalPayUsd) : "$0.00"
-                }`
-              : `Pay ${isAmountValid ? formatUsd(fees.totalPayUsd) : "$0.00"}`}
+                } (Testnet)`
+              : `Send ${
+                  isAmountValid ? formatUsd(fees.totalPayUsd) : "$0.00"
+                } (Demo funds)`}
           </button>
         </div>
       </div>

@@ -1,6 +1,5 @@
 "use client";
 
-import { StatusLabel } from "@/components/ui/Primitives";
 import type { CardRecord } from "./VirtualCardDisplay";
 
 interface SandboxControlBarProps {
@@ -32,12 +31,9 @@ export function SandboxControlBar({
       aria-label="Test your card"
       className="flex flex-col gap-3.5 rounded-[14px] border border-[#E3E4EA] bg-[#FFFFFF] px-5 pb-3.5 pt-5 sm:px-6 sm:pt-6"
     >
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-heading text-[18px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#0A0A0A]">
-          Test your card
-        </h2>
-        <StatusLabel tone="sandbox">Sandbox</StatusLabel>
-      </div>
+      <h2 className="font-heading text-[18px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#0A0A0A]">
+        Test your card
+      </h2>
 
       <div>
         <div className="flex items-center justify-between gap-3.5 border-t border-[#E3E4EA] py-3.5">
