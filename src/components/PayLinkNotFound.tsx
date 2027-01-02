@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BrandLogo, StatusLabel } from "@/components/ui/Primitives";
+import { BrandLogo } from "@/components/ui/Primitives";
 
 interface PayLinkNotFoundProps {
   attemptedUsername: string;
@@ -35,7 +35,6 @@ export function PayLinkNotFound({ attemptedUsername }: PayLinkNotFoundProps) {
           >
             <BrandLogo variant="on-light" height={28} />
           </Link>
-          <StatusLabel tone="sandbox">Sandbox</StatusLabel>
         </header>
 
         <main className="flex flex-col gap-6">

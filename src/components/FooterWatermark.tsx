@@ -96,9 +96,6 @@ export function FooterWatermark() {
             >
               <BrandLogo variant="on-light" height={28} />
             </Link>
-            <p className="text-[15px] text-[#5B5D6B]">
-              Sandbox build. No real money moves.
-            </p>
           </div>
 
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium text-[#5B5D6B]">

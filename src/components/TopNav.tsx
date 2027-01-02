@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { BrandLogo, StatusLabel } from "@/components/ui/Primitives";
+import { BrandLogo } from "@/components/ui/Primitives";
 
 interface TopNavProps {
   username?: string | null;
@@ -55,9 +55,8 @@ export function TopNav({
       }
     >
       <div
-        className={`mx-auto flex items-center justify-between gap-3 px-5 py-2.5 sm:px-10 sm:py-3 ${
-          maxWidth === "1240" ? "max-w-[1240px]" : "max-w-[1200px]"
-        }`}
+        className={`mx-auto flex items-center justify-between gap-3 px-5 py-2.5 sm:px-10 sm:py-3 ${maxWidth === "1240" ? "max-w-[1240px]" : "max-w-[1200px]"
+          }`}
       >
         <div className="flex items-center gap-2.5 sm:gap-3.5">
           <Link
@@ -70,14 +69,6 @@ export function TopNav({
               height={26}
             />
           </Link>
-
-          {isDark ? (
-            <span className="inline-flex h-[24px] items-center rounded-[6px] border border-[#4A4B57] px-2 text-[13px] leading-none text-[#C9CAD6] sm:h-[26px] sm:text-[14px]">
-              Sandbox
-            </span>
-          ) : (
-            <StatusLabel tone="sandbox">Sandbox</StatusLabel>
-          )}
         </div>
 
         <div className="flex items-center gap-1 sm:gap-2">
@@ -118,11 +109,10 @@ export function TopNav({
                 onClick={() => setMenuOpen((o) => !o)}
                 aria-expanded={menuOpen}
                 aria-label={`Account: @${username}`}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-[10px] px-2 text-[15px] font-semibold sm:px-3 ${
-                  isDark
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-[10px] px-2 text-[15px] font-semibold sm:px-3 ${isDark
                     ? "text-[#F9F9F9] hover:bg-[#26262E]"
                     : "text-[#0A0A0A] hover:bg-[#F1F1F5]"
-                }`}
+                  }`}
               >
                 <span
                   aria-hidden="true"
@@ -163,11 +153,10 @@ export function TopNav({
           ) : (
             <Link
               href="/auth"
-              className={`inline-flex min-h-[44px] items-center rounded-[10px] px-4 text-[15px] font-semibold no-underline ${
-                isDark
+              className={`inline-flex min-h-[44px] items-center rounded-[10px] px-4 text-[15px] font-semibold no-underline ${isDark
                   ? "text-[#F9F9F9] hover:bg-[#26262E]"
                   : "text-[#0A0A0A] hover:bg-[#F1F1F5]"
-              }`}
+                }`}
             >
               Sign in
             </Link>
