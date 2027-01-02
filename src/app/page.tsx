@@ -34,9 +34,6 @@ export default function HomePage() {
             >
               <BrandLogo variant="on-dark" height={26} />
             </Link>
-            <span className="inline-flex h-[24px] items-center rounded-[6px] border border-[#4A4B57] px-2 text-[13px] leading-none text-[#C9CAD6] sm:h-[26px] sm:text-[14px]">
-              Sandbox
-            </span>
           </div>
 
           <nav className="flex items-center gap-2">
@@ -148,7 +145,7 @@ export default function HomePage() {
                     They pay how they like
                   </h3>
                   <p className="text-[16px] leading-[1.55] text-[#5B5D6B]">
-                    Clients pick Tron, Base, Arbitrum, Polygon or Solana—no
+                    Clients pick Tron, Base, Arbitrum, Polygon or Solana no
                     account and no new wallet.
                   </p>
                 </div>
